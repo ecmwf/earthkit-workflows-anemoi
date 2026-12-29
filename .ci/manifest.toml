@@ -1,0 +1,52 @@
+[package]
+name = "earthkit-workflows-anemoi"
+repo = "ecmwf/earthkit-workflows-anemoi"
+visibility = "public"
+allow-stale-deps = true
+compiler-inputs = []
+ci-schedule = "9 3 * * 0"
+ci-pre-commit = false
+full-history = true
+
+[[deps]]
+repo = "ecmwf/anemoi-utils"
+package = "anemoi-utils"
+ref = "main"
+compiler-inputs = []
+python-version-input = "python-version"
+
+[[deps]]
+repo = "ecmwf/anemoi-inference"
+package = "anemoi-inference"
+ref = "main"
+compiler-inputs = []
+python-version-input = "python-version"
+
+[[deps]]
+repo = "ecmwf/qubed"
+package = "qubed"
+ref = "main"
+compiler-inputs = []
+python-version-input = "python-version"
+platform-input = "qubed-platform"
+
+[matrix.test]
+triggers = ["upstream-change", "rebuild-request"]
+
+# The platform of the anemoi packages; qubed is built in the ubuntu24.04 container.
+[matrix.test.defaults]
+sccache = false
+job-script = "./.ci/test.sh.j2"
+runs-on = "ubuntu-24.04"
+platform = "gh-ubuntu-24.04"
+qubed-platform = "ubuntu-24.04"
+extras = "tests"
+
+[[matrix.test.include]]
+python-version = "3.11"
+
+[[matrix.test.include]]
+python-version = "3.12"
+
+[[matrix.test.include]]
+python-version = "3.13"

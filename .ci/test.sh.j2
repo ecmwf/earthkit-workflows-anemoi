@@ -1,0 +1,6 @@
+{% extends "ci-infrastructure/python-runner.sh.j2" %}
+{% block test %}
+cd "$CI_SOURCE_DIR"
+python -m pytest
+python -m pytest -m integration
+{% endblock %}
